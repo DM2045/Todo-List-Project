@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div>
+                <h1>My Tasks</h1>
+                <p>Organize your day, one task at a time.</p>
+            </div>
+            <div class="header-icon">✓</div>
+        </header>
+
+        <section class="task-form-section">
+
+            <h2>Add a New Task</h2>
+
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What do you need to do?"
+                    required
+                    autocomplete="off"
+                >
+
+                <div class="form-options">
+
+                    <input
+                        type="date"
+                        id="dueDate"
+                        aria-label="Due date"
+                    >
+
+                    <select id="prioritySelect" aria-label="Priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+
+                    <button type="submit" class="add-btn">
+                        + Add Task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="task-section">
+
+            <div class="task-heading">
+                <h2>Your Tasks</h2>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="active">
+                        Active
+                    </button>
+
+                    <button class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+            </div>
+
+            <ul id="taskList" class="task-list"></ul>
+
+            <p id="emptyState" class="empty-state">
+                No tasks here. Add a new task to get started!
+            </p>
+
+            <div class="footer">
+
+                <span id="taskCount">0 tasks left</span>
+
+                <button id="clearCompleted" class="clear-btn">
+                    Clear Completed
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
